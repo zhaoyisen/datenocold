@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    container_name: ${POSTGRES_CONTAINER_NAME:-datenocold-postgres}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-datenocold}
+      POSTGRES_USER: ${POSTGRES_USER:-datenocold}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - datenocold-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  datenocold-server:
+    image: ${DATENOCOLD_SERVER_IMAGE:-datenocold-server:0.1.1}
+    container_name: ${DATENOCOLD_SERVER_CONTAINER_NAME:-datenocold-server}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      - "${SERVER_HOST_PORT:-8080}:8080"
+
+volumes:
+  datenocold-postgres-data:

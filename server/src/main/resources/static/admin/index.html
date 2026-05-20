@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DateNoCold Admin</title>
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DateNoCold Admin</p>
+        <h1>官方模型配置</h1>
+      </div>
+      <div class="token-box">
+        <label for="adminToken">Admin Token</label>
+        <input id="adminToken" type="password" autocomplete="off" placeholder="输入 DATENOCOLD_ADMIN_TOKEN">
+        <button id="loadModels" type="button">加载</button>
+      </div>
+    </header>
+
+    <section id="notice" class="notice hidden"></section>
+
+    <section class="layout">
+      <aside class="panel list-panel">
+        <div class="panel-head">
+          <div>
+            <h2>模型列表</h2>
+            <p>APK 只读取已启用模型。</p>
+          </div>
+          <button id="newModel" type="button" class="secondary">新增</button>
+        </div>
+        <div id="modelList" class="model-list"></div>
+      </aside>
+
+      <section class="panel editor-panel">
+        <div class="panel-head">
+          <div>
+            <h2>模型详情</h2>
+            <p>URL、Key、思考模式和积分成本由管理员维护。</p>
+          </div>
+          <span id="keyState" class="pill">未选择</span>
+        </div>
+
+        <form id="modelForm" class="form">
+          <input id="id" type="hidden">
+
+          <label>
+            显示名称
+            <input id="displayName" required placeholder="DeepSeek Chat">
+          </label>
+
+          <label>
+            Base URL
+            <input id="baseUrl" required placeholder="https://api.deepseek.com/v1">
+          </label>
+
+          <div class="field-grid">
+            <label>
+              普通模型名
+              <input id="modelName" required placeholder="deepseek-chat">
+            </label>
+            <label>
+              思考模型名
+              <input id="thinkingModelName" placeholder="deepseek-reasoner">
+            </label>
+          </div>
+
+          <label>
+            API Key
+            <input id="apiKey" type="password" autocomplete="new-password" placeholder="留空则保持原 Key">
+          </label>
+
+          <div class="field-grid compact">
+            <label>
+              积分/次
+              <input id="creditCost" type="number" min="1" value="1">
+            </label>
+            <label>
+              排序
+              <input id="sortOrder" type="number" value="100">
+            </label>
+          </div>
+
+          <div class="toggles">
+            <label class="check">
+              <input id="supportsThinking" type="checkbox">
+              支持思考模式
+            </label>
+            <label class="check">
+              <input id="enabled" type="checkbox" checked>
+              启用
+            </label>
+          </div>
+
+          <label>
+            描述
+            <textarea id="description" rows="4" placeholder="显示给用户的模型说明"></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit">保存模型</button>
+            <button id="deleteModel" type="button" class="danger">删除</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script src="/admin/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+target/
+build/
+.gradle/
+.mvn/
+*.iml
+*.log
+*.hprof
+.env
+docker-compose*.yml

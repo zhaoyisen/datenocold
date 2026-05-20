@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: datenocold-server
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/datenocold}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.postgresql.Driver}
+    username: ${SPRING_DATASOURCE_USERNAME:datenocold}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  h2:
+    console:
+      enabled: ${SPRING_H2_CONSOLE_ENABLED:false}
+      path: /h2-console
+  sql:
+    init:
+      mode: ${SPRING_SQL_INIT_MODE:always}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+datenocold:
+  ai:
+    base-url: ${DATENOCOLD_AI_BASE_URL:https://api.openai.com/v1}
+    api-key: ${DATENOCOLD_AI_API_KEY:}
+    model: ${DATENOCOLD_AI_MODEL:gpt-4o-mini}
+  quota:
+    free-daily-limit: ${DATENOCOLD_FREE_DAILY_LIMIT:20}
+  credit:
+    initial-balance: ${DATENOCOLD_INITIAL_CREDITS:20}
+  admin:
+    token: ${DATENOCOLD_ADMIN_TOKEN:}

@@ -1,0 +1,88 @@
+# Local machine files
+local.properties
+*.local
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Android SDK and downloaded toolchains
+android-sdk/
+cmdline-tools/
+platform-tools/
+licenses/
+
+# Gradle and Android build output
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# APK/AAB and release artifacts
+dist/
+*.apk
+*.aab
+*.ap_
+*.idsig
+output-metadata.json
+
+# Signing keys and credentials
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+datenocold-debug.keystore
+
+# Maven build output
+target/
+**/target/
+
+# Logs, dumps, and runtime files
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*
+*.pid
+*.seed
+*.stackdump
+
+# IDE and editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives and packaged deliverables
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Docker and deployment local overrides
+docker-compose.override.yml
+server/.env
+server/.env.*
+!server/.env.example
+!server/.env.*.example
+
+# Test and coverage output
+coverage/
+.nyc_output/
+junit*.xml
+surefire-reports/
+failsafe-reports/
